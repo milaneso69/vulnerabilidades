@@ -1,0 +1,36 @@
+<div class="home-container">
+  <div class="welcome-section">
+    <h1>Bienvenido al Dashboard</h1>
+    <p>Gestiona tus pacientes de forma eficiente y segura</p>
+  </div>
+
+  <div class="actions-section">
+    <div class="action-card">
+      <div class="card-icon">➕</div>
+      <h3>Crear Nuevo Paciente</h3>
+      <p>Registra un nuevo paciente en tu sistema</p>
+      <button (click)="createPatient()" class="btn-primary">
+        Crear Paciente
+      </button>
+    </div>
+
+    <div class="action-card">
+      <div class="card-icon">👥</div>
+      <h3>Ver Mis Pacientes</h3>
+      <p>Consulta la lista de todos tus pacientes registrados</p>
+      <a href="/dashboard/patients" class="btn-secondary">
+        Ver Pacientes
+      </a>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Información del Sistema</h2>
+    <ul>
+      <li>📱 Los pacientes acceden desde la aplicación móvil</li>
+      <li>🔒 Tus datos están protegidos y seguros</li>
+      <li>💾 Todos los cambios se guardan automáticamente</li>
+      <li>⚕️ Acceso rápido a la información médica</li>
+    </ul>
+  </div>
+</div>

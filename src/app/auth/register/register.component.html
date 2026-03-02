@@ -1,0 +1,117 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1>Registro Médico</h1>
+    <p class="subtitle">Crea tu cuenta para acceder al sistema</p>
+
+    <form (ngSubmit)="register()" class="register-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Nombre *</label>
+          <input
+            type="text"
+            id="name"
+            [(ngModel)]="doctor.name"
+            name="name"
+            placeholder="Ej: Juan"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="apellidoPaterno">Apellido Paterno *</label>
+          <input
+            type="text"
+            id="apellidoPaterno"
+            [(ngModel)]="doctor.apellidoPaterno"
+            name="apellidoPaterno"
+            placeholder="Ej: García"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="apellidoMaterno">Apellido Materno</label>
+          <input
+            type="text"
+            id="apellidoMaterno"
+            [(ngModel)]="doctor.apellidoMaterno"
+            name="apellidoMaterno"
+            placeholder="Ej: López"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="doctor.email"
+            name="email"
+            placeholder="tu@email.com"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            [(ngModel)]="doctor.telefono"
+            name="telefono"
+            placeholder="+34 612 345 678"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Contraseña *</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="doctor.password"
+            name="password"
+            placeholder="Mínimo 6 caracteres"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirmar Contraseña *</label>
+          <input
+            type="password"
+            id="confirm-password"
+            [(ngModel)]="passwordConfirm"
+            name="passwordConfirm"
+            placeholder="Confirma tu contraseña"
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loading" class="btn-register">
+        {{ loading ? 'Registrando...' : 'Crear Cuenta' }}
+      </button>
+    </form>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <div *ngIf="success" class="success-message">
+      {{ success }}
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="login-text">
+      ¿Ya tienes cuenta?
+      <a (click)="goToLogin()" class="link">Inicia sesión aquí</a>
+    </p>
+  </div>
+</div>

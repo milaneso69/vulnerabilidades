@@ -1,0 +1,71 @@
+<div class="patients-container">
+  <div class="patients-header">
+    <h1>Mis Pacientes</h1>
+    <a href="/dashboard/patient-form" class="btn-add">
+      ➕ Agregar Paciente
+    </a>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Cargando pacientes...
+  </div>
+
+  <div *ngIf="!loading && patients.length === 0" class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>No tienes pacientes registrados aún</p>
+    <a href="/dashboard/patient-form" class="btn-primary">
+      Crear tu primer paciente
+    </a>
+  </div>
+
+  <div *ngIf="!loading && patients.length > 0" class="patients-grid">
+    <div *ngFor="let patient of patients" class="patient-card">
+      <div class="card-header">
+        <h3>{{ patient.name }} {{ patient.apellidoPaterno }}</h3>
+        <div class="card-actions">
+          <button (click)="editPatient(patient.id!)" class="btn-icon" title="Editar">
+            ✏️
+          </button>
+          <button (click)="deletePatient(patient.id!)" class="btn-icon btn-delete" title="Eliminar">
+            🗑️
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">Nombre:</span>
+          <span class="value">{{ patient.name }} {{ patient.apellidoPaterno }} {{ patient.apellidoMaterno || '' }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Teléfono:</span>
+          <span class="value">{{ patient.phone || 'No disponible' }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Fecha de Nacimiento:</span>
+          <span class="value">{{ patient.dateOfBirth | date: 'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Género:</span>
+          <span class="value">{{ patient.medicalHistory || 'No especificado' }}</span>
+        </div>
+
+        <div *ngIf="patient.address" class="info-row">
+          <span class="label">Dirección:</span>
+          <span class="value">{{ patient.address }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <small>Registrado: {{ patient.createdAt | date: 'dd/MM/yyyy' }}</small>
+      </div>
+    </div>
+  </div>
+</div>
